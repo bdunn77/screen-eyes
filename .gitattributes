@@ -1,0 +1,8 @@
+# Normalize text files for GitHub while keeping Windows launchers usable
+* text=auto
+*.ps1 text eol=crlf
+*.vbs text eol=crlf
+*.bat text eol=crlf
+*.md text eol=lf
+LICENSE text eol=lf
+*.ico binary

@@ -1,0 +1,21 @@
+# Screen Eyes .gitignore
+
+# Backup files
+*.bak
+*.old
+
+# Python generated files
+make_icon*
+create_*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
