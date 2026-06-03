@@ -17,19 +17,21 @@ Screen Eyes reduces blue light from your screen by directly manipulating the dis
 ## Quick Start
 
 1. **Download** the [latest release](https://github.com/bdunn77/screen-eyes/releases).  
-2. **Double-click** `Start Screen Eyes.vbs` — the icon appears in your system tray.
-3. **Right-click** the tray icon and choose a filter mode.
-4. Done. It stays on until you exit.
+2. **Right-click** `install.ps1` and choose **Run with PowerShell**. This creates Start Menu and Desktop shortcuts with the Screen Eyes icon.
+3. **Double-click** the new **Screen Eyes** shortcut on your Desktop or find it in the Start Menu. The icon appears in your system tray.  
+4. **Right-click** the tray icon and choose a filter mode.  
+5. Done. It stays on until you exit.  
+
+> After the first launch, you can delete `install.ps1` — it's only needed once.
 
 > Windows may show a UAC prompt when Screen Eyes starts because gamma-ramp changes and the first-run registry fix require administrator rights. This is normal. The app itself runs silently after launch — no terminal window.
 
 ### Starting on Boot
 
-1. Press **Win+R**, type `shell:startup`, press Enter.
-2. Right-click in the folder and choose **New > Shortcut**.
-3. Browse to `Start Screen Eyes.vbs` and save.
+Run `install.ps1` first (if you haven't already). Then copy the Start Menu shortcut:
 
-Or just copy the shortcut from the folder into `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\`.
+1. Press **Win+R**, type `shell:startup`, press Enter.
+2. Copy the **Screen Eyes** shortcut from your Desktop or Start Menu into the Startup folder.
 
 ## Emergency Reset
 
@@ -118,6 +120,7 @@ If modes still fail after reboot:
 Screen Eyes/
   ScreenEyes.ps1          # Main application (PowerShell)
   ScreenEyes.ico          # App icon
+  install.ps1             # One-time installer — creates shortcuts
   Start Screen Eyes.vbs   # Silent launcher — no CMD window
   Start Screen Eyes.bat   # Debug launcher — shows console output
   README.md               # This file
