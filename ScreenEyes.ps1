@@ -159,9 +159,10 @@ $script:Ks = @(
 )
 
 # State variables
-$script:CurMode    = 'Gentle Warm'
-$script:SchedOn    = $false
-$script:Closing    = $false
+$script:CurMode        = 'Gentle Warm'
+$script:SchedOn        = $false
+$script:ManualOverride = $false
+$script:Closing        = $false
 $script:TrayIcon   = $null
 $script:CtxMenu    = $null
 $script:SchedTimer = $null
@@ -273,6 +274,7 @@ function Set-Mode([string]$Name, [switch]$Manual) {
                 try { $script:TrayIcon.ShowBalloonTip(3000) } catch {}
             }
         }
+        if ($Manual) { $script:ManualOverride = $true }
         Save-Cfg
         if ($script:TrayIcon) { $script:TrayIcon.Text = "Screen Eyes: $Name" }
         Update-MenuChecks
@@ -295,6 +297,7 @@ function Reset-Screen([switch]$Manual, [switch]$Persist) {
             try { $script:TrayIcon.ShowBalloonTip(3000) } catch {}
         }
     }
+    if ($Manual) { $script:ManualOverride = $true }
 
     if ($Persist -or $Manual) { Save-Cfg }
     if ($script:TrayIcon) { $script:TrayIcon.Text = 'Screen Eyes: Reset' }
@@ -341,7 +344,7 @@ function Get-KruseMode {
 }
 
 function Tick-Schedule {
-    if ($script:SchedOn -and -not $script:Closing) {
+    if ($script:SchedOn -and -not $script:Closing -and -not $script:ManualOverride) {
         $target = Get-KruseMode
         if ($target -ne $script:CurMode) { Set-Mode $target }
     }
@@ -393,6 +396,7 @@ function Build-Menu {
         $sender.Checked = $script:SchedOn
         Save-Cfg
         if ($script:SchedOn) {
+            $script:ManualOverride = $false
             if ($script:SchedTimer) { $script:SchedTimer.Start() }
             Tick-Schedule
         } else {
